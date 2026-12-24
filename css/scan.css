@@ -1,0 +1,322 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-background);
+    color: var(--color-black);
+}
+
+.mobile-page {
+    gap: 30px;
+}
+
+.navbar {
+    width: 100%;
+    height: 40px;
+    background-color: var(--color-primary);
+    border-radius: 999px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    color: var(--color-white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 4px;
+}
+
+.brand-icon {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.brand-name {
+    font-size: 16px;
+}
+
+.menu-button {
+    width: 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 0;
+}
+
+.menu-button span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 10px;
+    background-color: var(--color-white);
+}
+
+.upload-section {
+    display: flex;
+    flex-direction: column;
+    margin-top: 40px;
+}
+
+.card-container {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-black);
+    border-radius: 20px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-black);
+    letter-spacing: -0.3px;
+}
+
+.card-header p {
+    font-size: 11px;
+    color: var(--color-black);
+    line-height: 1.4;
+}
+
+.upload-dropzone {
+    position: relative;
+    background-color: var(--color-background);
+    border: 1px dashed var(--color-black);
+    border-radius: 20px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 240px;
+    justify-content: center;
+    overflow: hidden;
+    transition: padding 0.3s ease;
+}
+
+.upload-dropzone.has-image {
+    padding: 0;
+    border-style: solid;
+}
+
+.dropzone-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.upload-icon-wrapper {
+    background-color: var(--color-primary);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-white);
+    margin-bottom: 12px;
+}
+
+.upload-icon-wrapper .material-symbols-outlined {
+    font-size: 30px;
+}
+
+.upload-dropzone h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: 4px;
+}
+
+.file-requirements {
+    font-size: 10px;
+    color: var(--color-grey);
+    margin-bottom: 20px;
+}
+
+.upload-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    padding: 0 10px;
+}
+
+.preview-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.preview-wrapper img {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+}
+
+.button-reset-image {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--color-white);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button-reset-image:hover {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.button-reset-image .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.button {
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-family);
+    font-weight: 700;
+    outline: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 21px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.button:active {
+    transform: scale(0.98);
+}
+
+.button-jelajahi, .button-ambil-foto {
+    width: 100%;
+    min-height: 42px;
+    font-size: 14px;
+}
+
+.button-jelajahi {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.button-ambil-foto {
+    background-color: var(--color-secondary);
+    color: var(--color-black);
+}
+
+.button-analisis, .button-analisis-lainnya {
+    width: 100%;
+    min-height: 58px; 
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.result-card-container {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-black);
+    border-radius: 20px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.result-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.result-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-black);
+}
+
+.fabric-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-black);
+}
+
+.result-section ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.result-section li {
+    font-size: 13px;
+    color: var(--color-black);
+    line-height: 1.4;
+    position: relative;
+    padding-left: 14px;
+}
+
+.result-section li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+    color: var(--color-black);
+}
+
+.section-divider {
+    border: none;
+    border-top: 1px solid var(--color-black);
+    margin: 4px 0;
+}
+
+.tips-text {
+    font-size: 10px;
+    color: var(--color-black);
+    line-height: 1.5;
+}
+

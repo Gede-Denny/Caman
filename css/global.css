@@ -1,0 +1,28 @@
+:root {
+    --color-primary: #659287;
+    --color-background: #F8FFF2;
+    --color-white: #ffffff;
+    --color-grey: #6B6B6B;
+    --color-black: #000000;
+    --color-secondary: #89D7B7;
+
+    --font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-background);
+    color: var(--color-black);
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.mobile-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    margin: 0 auto;
+    padding: 0 clamp(16px, 5vw, 24px) 32px;
+    display: flex;
+    flex-direction: column;
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caman - Scan Pakaian</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <!-- Library TensorFlow.js & Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/side_nav.css">
+    <link rel="stylesheet" href="css/scan.css">
+</head>
+<body>
+    <main class="mobile-page">
+        <!-- Overlay & Sidebar Navigasi -->
+        <div class="sidebar-overlay"></div>
+        <aside class="sidebar-menu">
+            <div class="sidebar-header">
+                <h2>Navigasi</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-spacer"></div>
+                <a href="index.html" class="sidebar-link">Beranda</a>
+                <a href="scan.html" class="sidebar-link">Scan</a>
+                <a href="cara_kerja.html" class="sidebar-link">Cara Kerja</a>
+                <a href="jenis_kain.html" class="sidebar-link">Jenis Kain</a>
+            </nav>
+        </aside>
+
+        <header class="sticky-header">
+            <nav class="navbar" aria-label="Navigasi Utama">
+                <a href="index.html" class="brand">
+                    <div class="brand-logo">
+                        <span class="material-symbols-outlined brand-icon" aria-hidden="true">laundry</span>
+                    </div>
+                    <span class="brand-name">Caman</span>
+                </a>
+                <button class="menu-button" type="button" aria-label="Buka menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </header>
+
+        <section class="upload-section">
+            <article class="card-container">
+                <header class="card-header">
+                    <h2>Upload Foto Bajumu</h2>
+                    <p>Pilih foto baju yang ingin kamu scan dan dapatkan hasilnya</p>
+                </header>
+
+                <!-- Input File Tersembunyi (Galeri & Kamera) -->
+                <input type="file" id="input-jelajahi" accept="image/*" style="display: none;">
+                <input type="file" id="input-kamera" accept="image/*" capture="environment" style="display: none;">
+
+                <div class="upload-dropzone" id="upload-dropzone">
+                    <!-- Tampilan Default Sebelum Foto Dipilih -->
+                    <div class="dropzone-content" id="dropzone-content">
+                        <div class="upload-icon-wrapper" aria-hidden="true">
+                            <span class="material-symbols-outlined">upload</span>
+                        </div>
+                        <h3>Upload Foto Bajumu</h3>
+                        <p class="file-requirements">JPG atau PNG - Maks 5 MB</p>
+                        <div class="upload-actions">
+                            <button class="button button-jelajahi" id="btn-jelajahi" type="button" aria-label="Jelajahi file di perangkat">Jelajahi</button>
+                            <button class="button button-ambil-foto" id="btn-kamera" type="button" aria-label="Buka kamera">Ambil Foto</button>
+                        </div>
+                    </div>
+
+                    <!-- Tempat Pratinjau Foto Setelah Dipilih -->
+                    <div class="preview-wrapper" id="preview-wrapper" style="display: none;">
+                        <img id="image-preview" src="" alt="Pratinjau Foto Baju">
+                        <button type="button" id="btn-reset" class="button-reset-image" title="Ganti Foto" aria-label="Ganti Foto">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tombol Analisis Utama -->
+                <button class="button button-analisis" id="btn-analisis" type="button">Analisis Sekarang</button>
+                
+                <!-- Tombol Analisis Lainnya -->
+                <button class="button button-analisis-lainnya" id="btn-analisis-lainnya" type="button" style="display: none;">Analisis Lainnya</button>
+
+                <!-- Kartu Hasil Analisis Rinci -->
+                <div class="result-card-container" id="result-container" style="display: none;">
+                    <!-- Section Jenis Kain -->
+                    <div class="result-section">
+                        <h3>Jenis Kain</h3>
+                        <p class="fabric-name" id="res-jenis-kain">nama jenis kain</p>
+                    </div>
+
+                    <hr class="section-divider">
+
+                    <!-- Section Cara Mencuci -->
+                    <div class="result-section">
+                        <h3>Cara Mencuci</h3>
+                        <ul id="res-mencuci"></ul>
+                    </div>
+
+                    <!-- Section Cara Mengeringkan -->
+                    <div class="result-section">
+                        <h3>Cara Mengeringkan</h3>
+                        <ul id="res-mengeringkan"></ul>
+                    </div>
+
+                    <!-- Section Cara Menyetrika -->
+                    <div class="result-section">
+                        <h3>Cara Menyetrika</h3>
+                        <ul id="res-menyetrika"></ul>
+                    </div>
+
+                    <hr class="section-divider">
+
+                    <!-- Section Tips (Statis) -->
+                    <div class="result-section">
+                        <h3>Tips</h3>
+                        <ul id="res-tips">
+                            <li>Selalu periksa label perawatan pada pakaian sebelum mencuci.</li>
+                            <li>Pisahkan pakaian berdasarkan warna sebelum dicuci.</li>
+                            <li>Hindari penggunaan deterjen atau pemutih secara berlebihan.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <footer class="card-footer">
+                    <p class="tips-text">
+                        Tips: gunakan foto dengan pencahayaan yang bagus dan jarak foto memperlihatkan serat kain.
+                    </p>
+                </footer>
+            </article>
+        </section>
+    </main>
+
+    <script src="js/nav.js"></script>
+    <script src="js/scan.js"></script>
+</body>
+</html>
